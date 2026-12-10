@@ -44,3 +44,7 @@ temp/
 
 dist
 build
+# macOS folder icon file (Icon\r) is an invalid path on Windows
+Icon?
+# Icon? also matches an "icons" folder on case-insensitive file systems; keep it tracked
+!icons/
