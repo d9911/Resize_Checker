@@ -292,6 +292,15 @@ class ResponsiveChecker {
   }
 }
 
+// Последний год проекта в подвале обновляется сам
+function showCurrentYear(): void {
+  const year = String(new Date().getFullYear());
+  document.querySelectorAll<HTMLTimeElement>('[data-current-year]').forEach((element) => {
+    element.dateTime = year;
+    element.textContent = year;
+  });
+}
+
 // Инициализация приложения
 document.addEventListener('DOMContentLoaded', () => {
   try {
@@ -311,6 +320,7 @@ document.addEventListener('DOMContentLoaded', () => {
     document.querySelector<HTMLButtonElement>('#theme-toggle')?.addEventListener('click', () => {
       applyTheme(document.documentElement.dataset['theme'] === 'dark' ? 'light' : 'dark');
     });
+    showCurrentYear();
     new ResponsiveChecker();
   } catch (error) {
     console.error('Ошибка инициализации приложения:', error);

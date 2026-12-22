@@ -60,4 +60,4 @@ Para la documentación, el archivo [LICENSE](LICENSE) del repositorio es la fuen
 
 ## Autor
 
-El aviso de copyright del repositorio identifica a Denis Gutsuliak (`d9911.org`), 2024–2025.
+Denis Gutsuliak ([d9911.org](https://d9911.org/)), 2025–2026.

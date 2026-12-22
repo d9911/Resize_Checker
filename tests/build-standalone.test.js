@@ -19,13 +19,14 @@ function fixture(t, html) {
 }
 
 test('standalone embeds built assets without corrupting dollar signs or script text', t => {
-  const root = fixture(t, '<head><script type="module" crossorigin src="/index.js"></script><link rel="stylesheet" href="/index.css"><link rel="icon" href="/icons/favicon.svg"><link rel="manifest" href="/manifest.webmanifest"></head><body></body>');
+  const root = fixture(t, '<head><script type="module" crossorigin src="/index.js"></script><link rel="stylesheet" href="/index.css"><link rel="icon" href="/icons/favicon.svg"><link rel="manifest" href="/manifest.webmanifest"></head><body><img src="/icons/favicon.svg"></body>');
   execFileSync(process.execPath, [join(root, 'src/build-standalone.js')]);
   const html = readFileSync(join(root, 'index.html'), 'utf8');
   assert.ok(html.includes('console.log("$& $$ <\\/script>");'));
   assert.ok(html.includes('<style>body::after{content:"$& $$"}</style>'));
   assert.ok(html.includes('href="public/icons/favicon.svg"'));
   assert.ok(html.includes('href="public/manifest.webmanifest"'));
+  assert.ok(html.includes('src="public/icons/favicon.svg"'));
   assert.doesNotMatch(html, /src="\/?index\.js"|href="\/?index\.css"/);
 });
 

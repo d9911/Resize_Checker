@@ -16,6 +16,7 @@ const standaloneHTML = html
   .replace(script, () => `<script type="module">${js.replace(/<\/script/gi, '<\\/script')}</script>`)
   .replace(stylesheet, () => `<style>${css.replace(/<\/style/gi, '<\\/style')}</style>`)
   .replaceAll('href="/icons/', 'href="public/icons/')
+  .replaceAll('src="/icons/', 'src="public/icons/')
   .replace('href="/manifest.webmanifest"', 'href="public/manifest.webmanifest"');
 
 fs.writeFileSync(new URL('../index.html', import.meta.url), standaloneHTML);

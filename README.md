@@ -60,4 +60,4 @@ For documentation, the repository [LICENSE](LICENSE) file is authoritative: it c
 
 ## Author
 
-The repository copyright notice identifies Denis Gutsuliak (`d9911.org`), 2024–2025.
+Denis Gutsuliak ([d9911.org](https://d9911.org/)), 2025–2026.

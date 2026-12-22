@@ -60,4 +60,4 @@ npm run lint              # ESLint для кода приложения, скр�
 
 ## Автор
 
-Уведомление о copyright в репозитории указывает Denis Gutsuliak (`d9911.org`), 2024–2025.
+Denis Gutsuliak ([d9911.org](https://d9911.org/)), 2025–2026.
