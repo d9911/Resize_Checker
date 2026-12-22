@@ -1,0 +1,9 @@
+{
+  // Worker name in the Cloudflare account; a different name would create a second Worker.
+  "name": "resize-checker",
+  "compatibility_date": "2026-12-22",
+  // Built by `npm run build:standalone` before the deployment.
+  "assets": {
+    "directory": "./dist"
+  }
+}
