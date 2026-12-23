@@ -1,0 +1,88 @@
+.widths {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 12rem;
+  align-items: end;
+  gap: 1.75rem 1.5rem;
+}
+
+.widths__presets {
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.widths legend,
+.widths label[for] {
+  display: block;
+  margin-bottom: 0.5rem;
+  padding: 0;
+}
+
+.widths__row {
+  display: flex;
+  gap: 0.5rem;
+}
+
+/* Every drop is as wide as its screen and has its flavour in both themes. */
+.drop {
+  position: relative;
+  display: grid;
+  flex: var(--grow) 1 0;
+  place-content: center;
+  justify-items: center;
+  min-width: 0;
+  height: 3.5rem;
+  border-radius: 1.75rem;
+  background: var(--drop);
+  color: var(--drop-ink);
+  font-weight: 400;
+  font-size: 0.875rem;
+  line-height: 1.2;
+  text-align: center;
+  cursor: pointer;
+  box-shadow: inset 0 0 0 2px var(--ink);
+  transition: flex-grow 0.35s cubic-bezier(0.3, 1.8, 0.6, 1);
+}
+
+.drop b {
+  font-size: 1.125rem;
+}
+
+.drop input {
+  position: absolute;
+  inset: 0;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.drop:has(:checked) {
+  flex-grow: calc(var(--grow) + 0.6);
+  background: var(--ink);
+  color: var(--page);
+  box-shadow:
+    inset 0 0 0 2px var(--ink),
+    inset 0 0 0 5px var(--page);
+}
+
+.drop:has(:focus-visible) {
+  outline: 3px solid var(--ink);
+  outline-offset: 3px;
+}
+
+@media (max-width: 60rem) {
+  .widths {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .widths__row {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .drop {
+    font-size: 0.75rem;
+  }
+}

@@ -1,0 +1,30 @@
+.design-prompt {
+  position: relative;
+  display: grid;
+  place-items: center;
+}
+
+.design-spot {
+  display: grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.design-prompt__status {
+  position: absolute;
+  bottom: 100%;
+  margin: 0;
+  padding: 0.5rem 1rem;
+  border-radius: 1.25rem;
+  background: var(--ink);
+  color: var(--page);
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.design-prompt__status:empty {
+  display: none;
+}

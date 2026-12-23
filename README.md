@@ -1,63 +1,87 @@
-English | [Español](README.es.md) | [Русский](README.ru.md)
-
 # Resize Checker
 
-## Purpose
+<img src="public/icons/icon-192.png" alt="Resize Checker" width="96">
 
-Resize Checker previews a URL or supplied HTML at selected viewport widths for responsive-layout checks.
+[English](README.md) · [Русский](docs/README.ru.md) · [Español](docs/README.es.md)
 
-## Web address
+![TypeScript](https://img.shields.io/badge/TypeScript-6-3178C6?logo=typescript&logoColor=white)
+![Vite](https://img.shields.io/badge/Vite-8-646CFF?logo=vite&logoColor=white)
+![WebGL](https://img.shields.io/badge/WebGL-ff8fb1)
+[![Check](https://github.com/d9911/Resize_Checker/actions/workflows/check.yml/badge.svg)](https://github.com/d9911/Resize_Checker/actions/workflows/check.yml)
 
-<https://resize-checker.d9911.org/>
+Pull the giant word and see how a web page behaves at any screen width.
 
-## Verified capabilities
+**Live:** [resize-checker.d9911.org](https://resize-checker.d9911.org/)
 
-- Select preset widths of 320, 375, 425, 768, 1024, or 1440 pixels, or enter a custom integer width from 100 to 3000 pixels.
-- Paste an HTTP(S) URL or HTML. Switching between URLs and HTML clears the previous iframe source.
-- Load content with the button or with Ctrl/Cmd+Enter in the input.
-- Use a lazy-loaded preview iframe with `allow-scripts allow-forms` sandbox tokens.
-- Switch the interface between Russian, English, and Spanish, and save the selected language and theme in browser `localStorage`.
-- Include a web manifest and app icons. No service-worker registration is tracked in the repository, so this README makes no offline or installation claim.
+![The word is pulled, the page below changes its width and the site changes its colours](docs/demo.gif)
 
-## Usage
+## Features
 
-1. Choose a preset viewport width or enter a custom width.
-2. Paste a URL or HTML into the source field.
-3. Select **Load** or press Ctrl/Cmd+Enter to update the preview.
+- Sets the preview width from 100 to 3000 px: pull the word **RESIZE**, pull the edge of the preview, press a preset (320, 375, 425, 768, 1024, 1440) or type a number.
+- Shows a page by its `http(s)` address or from pasted HTML. Ctrl/⌘ + Enter loads it from the field.
+- Starts with a sample page that rebuilds itself while you pull.
+- Has a flavour for every size: the colours of the whole site flow from strawberry at 320 px to grape at 1440 px.
+- Works in English, Russian and Spanish, in a dark and a light theme, and remembers the choice in the browser.
+- Works from the keyboard: arrows change the width by 1 px, Page Up and Page Down by 50 px, Home and End go to the limits.
+- Stays still when the system asks for reduced motion.
 
-## Local development and build
+A site that forbids other pages to show it (`X-Frame-Options` or `frame-ancestors`) leaves the preview empty. The preview runs in a sandbox with scripts and forms only, so pages that need cookies or browser storage may work differently.
 
-Use Node.js 22.13+ (22.x) or 24+, and npm. With nvm, run `nvm install` and `nvm use` in the repository.
+## Screenshots
+
+| Six sizes, six flavours, two themes |
+| --- |
+| ![Six sizes, six flavours, two themes](docs/flavours.png) |
+
+| English, light | Russian, dark | Spanish, preview |
+| --- | --- | --- |
+| ![Phone: English, light](docs/phone-1.png) | ![Phone: Russian, dark](docs/phone-2.png) | ![Phone: Spanish, preview](docs/phone-3.png) |
+
+## Run locally
+
+Node.js 22.18+ or 24+ and npm are needed.
 
 ```bash
-npm ci                    # install the versions in package-lock.json
-npm run check             # TypeScript without emitting files
-npm run dev               # Vite development server (configured for port 3000)
-npm run build             # type-check and Vite production build
-npm run build:standalone  # Vite production build
-npm run build:single      # Vite build, then src/build-standalone.js
-npm run preview           # Vite preview
-npm test                  # regression tests for standalone output
-npm run lint              # ESLint for application code, scripts and tests
+npm ci
+npm run dev             # development server on port 3000
+npm run lint            # ESLint
+npm test                # tests
+npm run build           # type check, dist/ for the site and the root index.html
 ```
-
-Use npm and the tracked `package-lock.json` as the single lockfile. TypeScript remains on 6.0 because the installed typescript-eslint parser supports versions below 6.1. `make build` and `make build-single` call the same npm scripts. `npm run preview` serves `dist/`; `npm run build:single` also refreshes the root `index.html` with embedded JavaScript and CSS.
 
 ## Structure
 
-- `src/index.html` is the Vite entry document; `src/main.ts` imports the styles and application logic in `src/index.ts`.
-- `src/styles.scss` and `src/d9911-theme.css` define the styles.
-- `vite.config.ts` sets `src` as the Vite root, exposes `public/`, and writes builds to `dist/`.
-- `public/` contains the manifest and icons; `src/build-standalone.js` embeds Vite output into the root `index.html` for the `build:single` script.
+```text
+index.html                    ready page, made by the build: open it with any server
+public/                       headers, icons, manifest, robots.txt, sitemap.xml
+src/index.html                page markup and metadata
+src/app/                      entry point that connects the features, global styles
+src/features/width/           preview width: rules, presets, custom field
+             flavour/         colours of each width
+             stretch-word/    giant word and its knob
+             taffy/           WebGL background
+             preview/         frame, source field, sample page
+             gum-scrollbar/   page scrollbar
+             language/        translations and menu
+             theme/           dark and light themes
+             design-prompt/   description of the design
+src/shared/                   spring, pulling, notices, storage
+src/fonts/                    Anybody, Rubik (SIL OFL 1.1)
+tools/                        Vite and ESLint settings, standalone build
+```
 
-## Technologies and runtime dependencies
+`domain` holds rules without browser APIs and is covered by tests. Features do not import each other; `src/app/main.ts` connects them. `docs/archive/` keeps files the project no longer uses.
 
-The app uses browser HTML, CSS, JavaScript, iframe, `localStorage`, and Web App Manifest APIs. The project configuration uses TypeScript, Sass, Vite, ESLint, and Prettier. There are no npm runtime dependencies. The application has no registered service worker in the tracked source.
+## Technologies
 
-## License
-
-For documentation, the repository [LICENSE](LICENSE) file is authoritative: it contains GPLv3 text and additional project-specific terms.
+HTML, CSS, TypeScript, Vite, WebGL, and variable fonts. There are no runtime dependencies.
 
 ## Author
 
 Denis Gutsuliak ([d9911.org](https://d9911.org/)), 2025–2026.
+
+## License
+
+Read the complete terms in [LICENSE](LICENSE).
+
+The fonts [Anybody](src/fonts/anybody-LICENSE.txt) and [Rubik](src/fonts/rubik-LICENSE.txt) are distributed under the SIL Open Font License 1.1.

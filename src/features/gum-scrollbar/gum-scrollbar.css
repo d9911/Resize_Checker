@@ -1,0 +1,49 @@
+.has-gum-scrollbar {
+  scrollbar-width: none;
+}
+
+.has-gum-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+.gum-scrollbar {
+  position: fixed;
+  inset: 0 0 0 auto;
+  z-index: 30;
+  width: 1.625rem;
+}
+
+.gum-scrollbar[hidden] {
+  display: none;
+}
+
+.gum-scrollbar svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  fill: var(--ink);
+  pointer-events: none;
+}
+
+.gum-scrollbar__blob {
+  position: absolute;
+  top: 0;
+  left: 1px;
+  width: 1.5rem;
+  height: 18px;
+  cursor: grab;
+}
+
+.gum-scrollbar__blob::before {
+  content: '';
+  position: absolute;
+  inset: 0 3px;
+  border-radius: 50%;
+  background: var(--ink);
+}
+
+.gum-scrollbar__blob:active {
+  cursor: grabbing;
+}

@@ -4,13 +4,12 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="description" content="Проверяйте веб-страницы и HTML на популярных и пользовательских размерах экрана.">
-  <meta name="keywords" content="responsive, design, testing, web development">
-  <meta name="author" content="Responsive Checker">
-  <meta name="theme-color" content="#080b12">
+  <meta name="author" content="Denis Gutsuliak">
+  <meta name="theme-color" content="#04331f">
 
   <title>Resize Checker — проверка адаптивного дизайна</title>
   <meta name="robots" content="index, follow, max-image-preview:large">
-  <meta name="color-scheme" content="dark">
+  <meta name="color-scheme" content="dark light">
   <link rel="canonical" href="https://resize-checker.d9911.org/">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Resize Checker — проверка адаптивного дизайна">
@@ -36,109 +35,120 @@
       "applicationCategory": "DeveloperApplication",
       "operatingSystem": "Any",
       "browserRequirements": "Requires JavaScript. Requires HTML5.",
-      "inLanguage": "ru",
+      "inLanguage": ["ru", "en", "es"],
       "isAccessibleForFree": true
     }
   </script>
 </head>
 <body>
   <a class="skip-link" href="#preview-container" data-i18n="skip">Перейти к предпросмотру</a>
-  <div class="container">
-    <header class="app-header">
-      <div>
-        <p class="eyebrow">d9911 tools</p>
-        <h1 data-i18n="title">Resize Checker</h1>
-        <p class="subtitle" data-i18n="subtitle">Проверяйте адаптивность страницы на разных размерах экрана.</p>
-      </div>
-      <div class="app-controls" role="group" aria-label="Настройки отображения" data-i18n-aria="displaySettings">
-        <label class="sr-only" for="language-select" data-i18n="language">Язык</label>
-        <select id="language-select" class="native-language-select" aria-label="Язык" data-i18n-aria="language" tabindex="-1">
-          <option value="ru">RU</option>
-          <option value="en">EN</option>
-          <option value="es">ES</option>
-        </select>
-        <div class="language-menu">
-          <button id="language-trigger" class="control-button language-trigger" type="button" aria-haspopup="listbox" aria-expanded="false" aria-controls="language-options">
-            <span id="language-current">RU</span>
-            <svg class="language-chevron" width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M10.5832 6.00002L7.99657 8.58669L5.4099 6.00002C5.1499 5.74002 4.7299 5.74002 4.4699 6.00002C4.2099 6.26002 4.2099 6.68002 4.4699 6.94002L7.5299 10C7.7899 10.26 8.2099 10.26 8.4699 10L11.5299 6.94002C11.7899 6.68002 11.7899 6.26002 11.5299 6.00002C11.2699 5.74669 10.8432 5.74002 10.5832 6.00002Z" fill="currentColor"/></svg>
-          </button>
-          <div id="language-options" class="language-options" role="listbox" hidden>
-            <button type="button" role="option" data-language="ru"><span>Русский</span><span class="option-code">RU</span></button>
-            <button type="button" role="option" data-language="en"><span>English</span><span class="option-code">EN</span></button>
-            <button type="button" role="option" data-language="es"><span>Español</span><span class="option-code">ES</span></button>
+  <div class="page">
+    <div class="hero">
+      <canvas class="taffy" data-taffy aria-hidden="true"></canvas>
+      <header class="header">
+        <h1>Resize Checker</h1>
+        <div class="header__controls" role="group" aria-label="Настройки отображения" data-i18n-aria-label="displaySettings">
+          <div class="language">
+            <button id="language-trigger" class="round-button language__trigger" type="button" aria-haspopup="listbox" aria-expanded="false" aria-controls="language-options">
+              <span id="language-current">RU</span>
+              <svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m2 4 4 4 4-4"/></svg>
+            </button>
+            <div id="language-options" class="language__options" role="listbox" aria-label="Язык" data-i18n-aria-label="language" hidden>
+              <button type="button" role="option" data-language="ru" lang="ru">Русский</button>
+              <button type="button" role="option" data-language="en" lang="en">English</button>
+              <button type="button" role="option" data-language="es" lang="es">Español</button>
+            </div>
           </div>
+          <button id="theme-toggle" class="round-button" type="button" aria-label="Включить светлую тему">
+            <svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="8" fill="none" stroke="currentColor" stroke-width="2.5"/><path d="M10 2a8 8 0 0 1 0 16Z" fill="currentColor"/></svg>
+          </button>
         </div>
-        <button id="theme-toggle" class="control-button" type="button" aria-label="Включить светлую тему">☀️</button>
+      </header>
+
+      <div class="stretch" data-stretch>
+        <div class="stretch__word" data-stretch-word aria-hidden="true"><span><b>R</b></span><span><b>E</b></span><span><b>S</b></span><span><b>I</b></span><span><b>Z</b></span><span><b>E</b></span></div>
+        <div class="stretch__knob" data-stretch-knob role="slider" tabindex="0" aria-label="Ширина предпросмотра" data-i18n-aria-label="stretch" aria-valuemin="100" aria-valuemax="3000" aria-valuenow="768">
+          <span data-stretch-value>768</span>
+          <svg viewBox="0 0 36 14" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 2 2.5 7 8 12M28 2l5.5 5L28 12M3 7h30"/></svg>
+        </div>
       </div>
-    </header>
+      <p class="hero__text" data-i18n="subtitle">Потяните слово за край: страница ниже станет уже или шире, и вы увидите, где вёрстка рвётся.</p>
+    </div>
 
     <main id="main-content">
-    <section class="control-panel" aria-labelledby="controls-title">
-      <h2 id="controls-title" class="sr-only" data-i18n="controls">Настройки предпросмотра</h2>
-      <div class="field">
-        <label for="breakpoint-select" data-i18n="breakpoints">Готовые брейкпоинты:</label>
-        <select id="breakpoint-select" aria-label="Выберите размер экрана" data-i18n-aria="breakpointSelect">
-          <option value="320">320px (Mobile S)</option>
-          <option value="375">375px (Mobile M)</option>
-          <option value="425">425px (Mobile L)</option>
-          <option value="768" selected>768px (Tablet)</option>
-          <option value="1024">1024px (Desktop)</option>
-          <option value="1440">1440px (Large Desktop)</option>
-        </select>
-      </div>
+      <section class="controls" aria-labelledby="controls-title">
+        <h2 id="controls-title" class="sr-only" data-i18n="controls">Настройки предпросмотра</h2>
+        <div class="widths">
+          <fieldset class="widths__presets">
+            <legend data-i18n="breakpoints">Готовые размеры</legend>
+            <div class="widths__row">
+            <label class="drop" style="--grow: 1; --drop: #ff8fb1; --drop-ink: #4a0b27">
+              <input type="radio" name="preset-width" value="320">
+              <b>320</b><span>Mobile S</span>
+            </label>
+            <label class="drop" style="--grow: 1.05; --drop: #ff9d6e; --drop-ink: #4a1606">
+              <input type="radio" name="preset-width" value="375">
+              <b>375</b><span>Mobile M</span>
+            </label>
+            <label class="drop" style="--grow: 1.1; --drop: #ffd23f; --drop-ink: #3d2600">
+              <input type="radio" name="preset-width" value="425">
+              <b>425</b><span>Mobile L</span>
+            </label>
+            <label class="drop" style="--grow: 1.5; --drop: #5fe3a8; --drop-ink: #04331f">
+              <input type="radio" name="preset-width" value="768" checked>
+              <b>768</b><span>Tablet</span>
+            </label>
+            <label class="drop" style="--grow: 1.8; --drop: #7cc4ff; --drop-ink: #072a52">
+              <input type="radio" name="preset-width" value="1024">
+              <b>1024</b><span>Desktop</span>
+            </label>
+            <label class="drop" style="--grow: 2.2; --drop: #c6a4ff; --drop-ink: #2b0d57">
+              <input type="radio" name="preset-width" value="1440">
+              <b>1440</b><span>Large Desktop</span>
+            </label>
+            </div>
+          </fieldset>
+          <div>
+            <label for="custom-breakpoint" data-i18n="customWidth">Свой размер, px</label>
+            <input type="number" id="custom-breakpoint" inputmode="numeric" placeholder="от 100 до 3000" data-i18n-placeholder="customPlaceholder" min="100" max="3000" step="1">
+          </div>
+        </div>
+        <div class="source">
+          <label class="source__label" for="input-source" data-i18n="source">URL или HTML-код</label>
+          <textarea id="input-source" rows="1" spellcheck="false" aria-describedby="source-hint" placeholder="https://… или &lt;h1&gt;Привет&lt;/h1&gt;" data-i18n-placeholder="sourcePlaceholder"></textarea>
+          <button id="go-button" type="button" data-i18n="load">Загрузить</button>
+        </div>
+      </section>
 
-      <div class="field">
-        <label for="custom-breakpoint" data-i18n="customWidth">Пользовательский размер (px):</label>
-        <input
-          type="number"
-          id="custom-breakpoint"
-          placeholder="например: 900"
-          data-i18n-placeholder="customPlaceholder"
-          min="100"
-          max="3000"
-          step="1"
-          aria-label="Введите пользовательскую ширину в пикселях"
-          data-i18n-aria="customWidthAria"
-        >
-      </div>
-
-      <div class="field full">
-        <label for="input-source" data-i18n="source">URL или HTML-код:</label>
-        <textarea
-          id="input-source"
-          placeholder="Вставьте URL или HTML-код для тестирования..."
-          data-i18n-placeholder="sourcePlaceholder"
-          rows="1"
-          aria-label="Поле для ввода URL или HTML-кода"
-          data-i18n-aria="sourceAria"
-        ></textarea>
-      </div>
-
-      <button id="go-button" type="button" aria-label="Загрузить контент" data-i18n="load" data-i18n-aria="loadAria">
-        Загрузить
-      </button>
-    </section>
-
-    <section class="preview-container" id="preview-container" aria-labelledby="preview-title">
-      <h2 id="preview-title" class="sr-only" data-i18n="preview">Предпросмотр</h2>
-      <div class="preview-viewport" role="region" tabindex="0" aria-label="Прокручиваемая область предпросмотра" data-i18n-aria="previewViewport">
-        <iframe
-          id="preview-frame"
-          sandbox="allow-scripts allow-forms"
-          title="Предпросмотр контента"
-          data-i18n-title="previewTitle"
-          loading="lazy"
-        ></iframe>
-      </div>
-    </section>
+      <section class="preview" id="preview-container" aria-labelledby="preview-title" tabindex="-1">
+        <div class="preview__head">
+          <h2 id="preview-title" data-i18n="preview">Предпросмотр</h2>
+          <span class="preview__width" data-preview-width>768 px</span>
+        </div>
+        <div class="preview__viewport" data-preview-viewport role="region" tabindex="0" aria-label="Прокручиваемая область предпросмотра" data-i18n-aria-label="previewViewport">
+          <div class="frame" data-preview-frame>
+            <iframe id="preview-frame" sandbox="allow-scripts allow-forms" title="Предпросмотр контента" data-i18n-title="previewTitle"></iframe>
+            <div class="frame__handle" data-preview-handle aria-hidden="true"></div>
+          </div>
+        </div>
+        <p class="source__hint" id="source-hint" data-i18n="sourceHint">Быстрая загрузка: Ctrl или ⌘ + Enter. Некоторые сайты запрещают показывать себя внутри других страниц, тогда предпросмотр останется пустым.</p>
+      </section>
     </main>
-    <footer class="app-footer">
-      <span><time datetime="2025">2025</time>–<time datetime="2026" data-current-year>2026</time> <span data-i18n="footer">Локальный инструмент для проверки адаптивной вёрстки.</span></span>
-      <img src="/icons/favicon.svg" width="24" height="24" alt="" />
-      <a href="https://d9911.org/" rel="author">Denis Gutsuliak</a>
+
+    <footer class="footer">
+      <p><time datetime="2025">2025</time>–<time datetime="2026" data-current-year>2026</time></p>
+      <div class="design-prompt">
+        <div class="design-spot" data-design-spot aria-hidden="true"><img src="/icons/favicon.svg" width="28" height="28" alt="" draggable="false"></div>
+        <p class="design-prompt__status" data-design-status role="status"></p>
+      </div>
+      <a class="footer__author" href="https://d9911.org/" rel="author">Denis Gutsuliak</a>
     </footer>
   </div>
+  <div class="gum-scrollbar" data-gum-scrollbar aria-hidden="true" hidden>
+    <svg><path/></svg>
+    <div class="gum-scrollbar__blob" data-gum-blob></div>
+  </div>
 
-  <script type="module" src="main.ts"></script>
+  <script type="module" src="/app/main.ts"></script>
 </body>
 </html>

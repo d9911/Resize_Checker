@@ -19,40 +19,42 @@
       "url": "https://t.me/d9911/"
     }
   ],
-  "license": "GPL-3.0-only-or-later",
+  "license": "SEE LICENSE IN LICENSE",
   "scripts": {
-    "build:ts": "tsc",
-    "build:scss": "sass src/styles.scss dist/styles.css --style=compressed",
-    "build": "npm run check && vite build",
+    "dev": "vite --config tools/vite.config.ts",
+    "check": "tsc -p src",
+    "lint": "eslint -c tools/eslint.config.js src tools",
+    "format": "prettier --write \"src/**/*.{ts,css}\"",
+    "test": "node --test \"src/**/*.test.ts\" \"tools/*.test.js\"",
+    "build": "npm run check && vite build --config tools/vite.config.ts && npm run build:page",
     "build:standalone": "npm run build",
-    "build:single": "npm run build:standalone && node src/build-standalone.js",
-    "preview": "vite preview",
-    "watch:ts": "tsc --watch",
-    "watch:scss": "sass --watch src/styles.scss:dist/styles.css",
-    "watch": "npm-run-all --parallel watch:ts watch:scss",
-    "clean": "rm -rf dist",
-    "dev": "vite",
-    "serve": "vite preview --port 3000",
-    "lint": "eslint src tests *.js",
-    "lint:fix": "eslint src tests *.js --fix",
-    "format": "prettier --write src/**/*.{ts,scss,html}",
-    "check": "tsc --noEmit",
-    "test": "node --test"
+    "preview": "vite preview --config tools/vite.config.ts",
+    "build:page": "vite build --config tools/vite.config.ts --mode single && node tools/build-standalone.js"
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",
     "@typescript-eslint/eslint-plugin": "^8.72.0",
     "@typescript-eslint/parser": "^8.72.0",
     "eslint": "^10.13.0",
-    "npm-run-all": "^4.1.5",
     "prettier": "^3.9.10",
-    "sass": "^1.106.1",
     "typescript": "^6.0.3",
     "vite": "^8.3.5"
   },
   "private": true,
   "packageManager": "npm@10.9.8",
   "engines": {
-    "node": "^22.13.0 || >=24.0.0"
+    "node": "^22.18.0 || >=24.0.0"
+  },
+  "homepage": "https://resize-checker.d9911.org/",
+  "prettier": {
+    "semi": true,
+    "trailingComma": "es5",
+    "singleQuote": true,
+    "printWidth": 140,
+    "tabWidth": 2,
+    "useTabs": false,
+    "bracketSpacing": true,
+    "arrowParens": "avoid",
+    "endOfLine": "lf"
   }
 }

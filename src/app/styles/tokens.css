@@ -1,0 +1,17 @@
+/* Two colours of the current flavour make the whole palette. The script changes them with the width;
+   these values are mint, the flavour of the first width. */
+:root {
+  --candy: #5fe3a8;
+  --deep: #04331f;
+  --page: var(--candy);
+  --ink: var(--deep);
+  --field: color-mix(in srgb, var(--candy) 35%, white);
+  color-scheme: light;
+}
+
+:root[data-theme='dark'] {
+  --page: var(--deep);
+  --ink: color-mix(in srgb, var(--candy) 88%, white);
+  --field: color-mix(in srgb, var(--deep) 88%, var(--candy));
+  color-scheme: dark;
+}
