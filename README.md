@@ -128,7 +128,7 @@ Measured in `dist/` after `npm run build`, 23 December 2026.
 
 ## Author
 
-Denis Gutsuliak ([d9911.org](https://d9911.org/)), 2025–2026.
+Denis Gutsuliak ([d9911.org](https://d9911.org/)), 2025–2027.
 
 ## License
 
